@@ -1,0 +1,24 @@
+replicaCount: 2
+
+image:
+  repository: "" # set via --set image.repository=<ecr_url>
+  tag: "latest"
+  pullPolicy: IfNotPresent
+
+service:
+  # For minikube/local clusters, ClusterIP + port-forward is simplest.
+  # For EKS later, set this to LoadBalancer.
+  type: ClusterIP
+  port: 80
+  targetPort: 8080
+  # Only used when service.type=NodePort
+  nodePort: null
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
